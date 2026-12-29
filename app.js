@@ -517,7 +517,7 @@ reversedStates = [0, 1, 2].map(() => Math.random() < 0.5);
         <span class="slot-label">${SLOT_LABELS[index]}</span>
         <button
           type="button"
-         class="flip-card${isReversed ? ' is-reversed' : ''}"
+        class="flip-card${reversedStates[index] ? ' is-reversed' : ''}"
           data-slot-index="${index}"
           aria-pressed="false"
           aria-label="翻開第 ${index + 1} 張牌卡（${SLOT_LABELS[index]}）"
