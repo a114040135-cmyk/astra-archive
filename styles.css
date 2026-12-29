@@ -910,6 +910,15 @@ ul, ol {
   border: 1px solid rgba(212, 175, 55, 0.55);
 }
 
+.flip-card.is-flipped.is-major .flip-front {
+  border-width: 2.5px;
+  border-color: rgba(212, 175, 55, 0.74);
+  box-shadow:
+    var(--shadow-card),
+    inset 0 0 0 1px rgba(212, 175, 55, 0.16);
+}
+
+
 .draw-card-top {
   display: flex;
   align-items: center;
