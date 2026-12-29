@@ -509,7 +509,7 @@
     drawnCards = shuffle(CARDS).slice(0, 3);
     flippedStates = [false, false, false];
 reversedStates = [0, 1, 2].map(() => Math.random() < 0.5);
-    drawGrid.innerHTML = drawnCards.map((card, index) => `
+    drawGrid.innerHTML = drawnCards.map {(card, index) => `
       <div class="draw-slot">
         <span class="slot-label">${SLOT_LABELS[index]}</span>
         <button
