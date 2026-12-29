@@ -484,6 +484,7 @@
 
   let drawnCards = [];
   let flippedStates = [false, false, false];
+  let reversedStates = [false, false, false];
   let isRedrawing = false;
 
   function updateDrawStatus() {
@@ -507,7 +508,7 @@
     if (!drawGrid) return;
     drawnCards = shuffle(CARDS).slice(0, 3);
     flippedStates = [false, false, false];
-
+reversedStates = [0, 1, 2].map(() => Math.random() < 0.5);
     drawGrid.innerHTML = drawnCards.map((card, index) => `
       <div class="draw-slot">
         <span class="slot-label">${SLOT_LABELS[index]}</span>
@@ -594,12 +595,32 @@ function flipSlot(index) {
   const slot = cardBtn ? cardBtn.closest('.draw-slot') : null;
   const detailBtn = slot ? slot.querySelector('.slot-detail-btn') : null;
   const card = drawnCards[index];
+  const isReversed = Boolean(reversedStates[index]);
 
   if (cardBtn) {
     cardBtn.classList.add('is-flipped');
     cardBtn.classList.toggle('is-major', isMajorArcana(card));
+    cardBtn.classList.toggle('is-reversed', isReversed);
+
+    const badge = cardBtn.querySelector('.badge-upright');
+    if (badge) {
+      badge.textContent = isReversed ? '逆位' : '正位';
+    }
+
+    const adviceText = cardBtn.querySelector('.draw-advice-box p');
+    if (adviceText) {
+      const reversedMeaning =
+        card.reversedAdvice ||
+        card.reversedMeaning ||
+        card.reversed ||
+        '逆位提醒：放慢腳步，檢視是否有過度用力、逃避或卡住的地方，先調整節奏再行動。';
+      const uprightMeaning = card.advice || card.uprightAdvice || card.meaning || '';
+      adviceText.textContent = isReversed ? reversedMeaning : uprightMeaning;
+    }
+
+    const posLabel = isReversed ? '逆位' : '正位';
     cardBtn.setAttribute('aria-pressed', 'true');
-    cardBtn.setAttribute('aria-label', `${card.nameZh}，正位關鍵字：${card.keywords.join('、')}。點擊可開啟完整牌義`);
+    cardBtn.setAttribute('aria-label', `${card.nameZh}，${posLabel}關鍵字：${card.keywords.join('、')}。點擊可開啟完整牌義`);
   }
   if (detailBtn) {
     detailBtn.classList.add('is-visible');
@@ -624,7 +645,7 @@ function flipSlot(index) {
       }
       isRedrawing = true;
       drawGrid.querySelectorAll('.flip-card').forEach((btn) => {
-        btn.classList.remove('is-flipped');
+        btn.classList.remove('is-flipped', 'is-major', 'is-reversed');
         btn.setAttribute('aria-pressed', 'false');
       });
       drawGrid.querySelectorAll('.slot-detail-btn').forEach((btn) => {
