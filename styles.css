@@ -2160,13 +2160,6 @@ ul, ol {
   }
 
 /* 僅在已翻開且為大阿爾克那時，微幅加粗霧金框線（不影響未翻開卡片與小牌） */
-.flip-card.is-flipped.is-major .flip-front {
-  border-width: 2.5px;
-  border-color: rgba(212, 175, 55, 0.74);
-  box-shadow:
-    var(--shadow-card),
-    inset 0 0 0 1px rgba(212, 175, 55, 0.16);
-}
   .draw-card-top {
     justify-content: center;
     margin-bottom: 6px;
