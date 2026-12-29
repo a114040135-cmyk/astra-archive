@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>星象圖書館 Astra Archive｜現代占星與塔羅牌義查詢</title>
+  <meta name="description" content="專為對神秘學好奇的大學生打造的現代占星與塔羅牌義查詢空間。以輕鬆白話的現代語彙，提供每日一抽互動指引與經典塔羅牌義圖鑑。">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F172A'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23D4AF37' stroke-width='1.5'/%3E%3Cpath d='M32 14 L35.5 28.5 L50 32 L35.5 35.5 L32 50 L28.5 35.5 L14 32 L28.5 28.5 Z' fill='none' stroke='%23D4AF37' stroke-width='1.5' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23D4AF37'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+  <!-- 背景微細星象格線與微光 -->
+  <div class="cosmos-backdrop" aria-hidden="true">
+    <svg class="cosmos-grid-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <pattern id="star-dust" width="180" height="180" patternUnits="userSpaceOnUse">
+          <circle cx="24" cy="36" r="1" fill="#D4AF37" opacity="0.28"/>
+          <circle cx="118" cy="22" r="0.8" fill="#F8FAFC" opacity="0.22"/>
+          <circle cx="84" cy="112" r="1.2" fill="#D4AF37" opacity="0.2"/>
+          <circle cx="152" cy="148" r="0.8" fill="#F8FAFC" opacity="0.2"/>
+          <circle cx="40" cy="160" r="0.7" fill="#D4AF37" opacity="0.16"/>
+        </pattern>
+      </defs>
+      <rect width="1440" height="900" fill="url(#star-dust)"/>
+    </svg>
+  </div>
+
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+
+  <!-- 固定導覽列 -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" data-view-link="home" aria-label="星象圖書館 Astra Archive 首頁">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="15" stroke="currentColor" stroke-width="1"/>
+            <circle cx="18" cy="18" r="11" stroke="currentColor" stroke-width="0.6" stroke-dasharray="2 2"/>
+            <path d="M18 6 L20.4 15.6 L30 18 L20.4 20.4 L18 30 L15.6 20.4 L6 18 L15.6 15.6 Z" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+            <circle cx="18" cy="18" r="1.8" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-zh">星象圖書館</span>
+          <span class="brand-en">Astra Archive</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="主要導覽">
+        <ul class="nav-list">
+          <li><a class="nav-link is-active" href="#home" data-view-link="home" aria-current="page">首頁</a></li>
+          <li><a class="nav-link" href="#concept" data-view-link="concept">館藏理念</a></li>
+          <li><a class="nav-link" href="#daily-draw" data-view-link="daily-draw">今日抽牌</a></li>
+          <li><a class="nav-link" href="#archive" data-view-link="archive">牌義圖鑑</a></li>
+          <li><a class="nav-link" href="#faq" data-view-link="faq">常見問答</a></li>
+          <li><a class="nav-link" href="#contact" data-view-link="contact">聯絡回饋</a></li>
+        </ul>
+      </nav>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-label="開啟導覽選單"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+
+    <!-- 手機版漢堡選單抽屜 -->
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      <nav aria-label="手機版導覽">
+        <ul class="mobile-nav-list">
+          <li><a class="mobile-nav-link is-active" href="#home" data-view-link="home" aria-current="page"><span>01</span>首頁</a></li>
+          <li><a class="mobile-nav-link" href="#concept" data-view-link="concept"><span>02</span>館藏理念</a></li>
+          <li><a class="mobile-nav-link" href="#daily-draw" data-view-link="daily-draw"><span>03</span>今日抽牌</a></li>
+          <li><a class="mobile-nav-link" href="#archive" data-view-link="archive"><span>04</span>牌義圖鑑</a></li>
+          <li><a class="mobile-nav-link" href="#faq" data-view-link="faq"><span>05</span>常見問答</a></li>
+          <li><a class="mobile-nav-link" href="#contact" data-view-link="contact"><span>06</span>聯絡回饋</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. 主視覺 Hero -->
+    <section class="hero view-section is-active-view" id="hero" data-view="home" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="eyebrow-line" aria-hidden="true"></span>
+            Modern Tarot &amp; Celestial Reading Room
+          </p>
+          <h1 class="hero-title" id="hero-title">
+            星象圖書館
+            <span class="hero-title-en">Astra Archive</span>
+          </h1>
+          <p class="hero-subtitle">
+            寫給對神秘學好奇、卻不想被厚重術語勸退的大學生。<br class="desktop-br">
+            把古老的塔羅符號與星象微光，翻譯成輕鬆好懂的日常覺察與每日指引。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#daily-draw" data-view-link="daily-draw">
+              <span>抽取今日牌卡</span>
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M10 3.5V15.5M10 15.5L5.2 10.7M10 15.5L14.8 10.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a class="btn btn-secondary" href="#archive" data-view-link="archive">瀏覽牌義圖鑑</a>
+          </div>
+          <dl class="hero-stats" aria-label="圖書館館藏概覽">
+            <div class="stat-item">
+              <dt>完整收錄</dt>
+              <dd>78 張經典牌組</dd>
+            </div>
+            <div class="stat-item">
+              <dt>每日儀式</dt>
+              <dd>三張互動指引</dd>
+            </div>
+            <div class="stat-item">
+              <dt>閱讀風格</dt>
+              <dd>白話・非宿命</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="astrolabe-wrap">
+            <svg class="astrolabe-svg" viewBox="0 0 460 460" fill="none">
+              <!-- 外圈刻度環 -->
+              <circle cx="230" cy="230" r="210" stroke="rgba(212,175,55,0.28)" stroke-width="0.9"/>
+              <circle cx="230" cy="230" r="196" stroke="rgba(212,175,55,0.16)" stroke-width="0.7" stroke-dasharray="3 6"/>
+              <circle cx="230" cy="230" r="158" stroke="rgba(212,175,55,0.34)" stroke-width="0.9"/>
+              <circle cx="230" cy="230" r="112" stroke="rgba(248,250,252,0.14)" stroke-width="0.8"/>
+
+              <!-- 緩慢旋轉軌道 -->
+              <g class="orbit-slow">
+                <ellipse cx="230" cy="230" rx="184" ry="88" transform="rotate(-24 230 230)" stroke="rgba(212,175,55,0.36)" stroke-width="0.9"/>
+                <circle cx="395" cy="156" r="4" fill="#D4AF37"/>
+                <circle cx="66" cy="304" r="2.5" fill="#F8FAFC" opacity="0.75"/>
+              </g>
+
+              <g class="orbit-reverse">
+                <ellipse cx="230" cy="230" rx="172" ry="72" transform="rotate(34 230 230)" stroke="rgba(248,250,252,0.18)" stroke-width="0.8"/>
+                <circle cx="110" cy="126" r="3" fill="#D4AF37" opacity="0.85"/>
+                <circle cx="354" cy="336" r="2.4" fill="#D4AF37" opacity="0.7"/>
+              </g>
+
+              <!-- 幾何軸線 -->
+              <line x1="230" y1="14" x2="230" y2="446" stroke="rgba(212,175,55,0.18)" stroke-width="0.75"/>
+              <line x1="14" y1="230" x2="446" y2="230" stroke="rgba(212,175,55,0.18)" stroke-width="0.75"/>
+              <line x1="78" y1="78" x2="382" y2="382" stroke="rgba(248,250,252,0.08)" stroke-width="0.7"/>
+              <line x1="382" y1="78" x2="78" y2="382" stroke="rgba(248,250,252,0.08)" stroke-width="0.7"/>
+
+              <!-- 八芒星與菱形羅盤 -->
+              <polygon points="230,72 342,230 230,388 118,230" stroke="rgba(212,175,55,0.45)" stroke-width="0.9"/>
+              <rect x="150" y="150" width="160" height="160" transform="rotate(45 230 230)" stroke="rgba(248,250,252,0.14)" stroke-width="0.7"/>
+
+              <!-- 星座連線 -->
+              <path d="M138 148 L174 128 L208 156 L254 142 L288 176" stroke="rgba(248,250,252,0.32)" stroke-width="0.8"/>
+              <circle cx="138" cy="148" r="2.2" fill="#F8FAFC"/>
+              <circle cx="174" cy="128" r="1.8" fill="#D4AF37"/>
+              <circle cx="208" cy="156" r="2" fill="#F8FAFC"/>
+              <circle cx="254" cy="142" r="2.4" fill="#D4AF37"/>
+              <circle cx="288" cy="176" r="1.8" fill="#F8FAFC"/>
+
+              <!-- 中心拱門牌卡輪廓與新月星辰 -->
+              <path d="M192 288 V206 C192 185 209 168 230 168 C251 168 268 185 268 206 V288 Z" fill="#1E293B" fill-opacity="0.88" stroke="#D4AF37" stroke-width="1.2"/>
+              <path d="M199 281 V207 C199 190 213 176 230 176 C247 176 261 190 261 207 V281 Z" stroke="rgba(212,175,55,0.35)" stroke-width="0.7"/>
+              <path d="M236 206 A18 18 0 1 0 236 242 A13 13 0 1 1 236 206 Z" stroke="#D4AF37" stroke-width="1.3" fill="rgba(212,175,55,0.12)"/>
+              <path d="M230 250 L232.6 258.4 L241 261 L232.6 263.6 L230 272 L227.4 263.6 L219 261 L227.4 258.4 Z" fill="#D4AF37"/>
+
+              <!-- 四方方位星點 -->
+              <circle cx="230" cy="20" r="3" fill="#D4AF37"/>
+              <circle cx="440" cy="230" r="3" fill="#D4AF37"/>
+              <circle cx="230" cy="440" r="3" fill="#D4AF37"/>
+              <circle cx="20" cy="230" r="3" fill="#D4AF37"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 網站理念介紹 -->
+    <section class="section concept-section view-section" id="concept" data-view="concept" aria-labelledby="concept-title" hidden>
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-kicker">01 · Philosophy</p>
+          <h2 class="section-title" id="concept-title">把神秘學，變成能安心停靠的閱覽室</h2>
+          <p class="section-desc">
+            塔羅不是晦澀難懂的預言書，而是一面幫你整理思緒的鏡子。在星象圖書館，我們拿掉沉重的儀式門檻與嚇人的宿命解讀，留下溫柔、好懂、貼近大學日常的自我對話線索。
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card reveal">
+            <span class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36" fill="none">
+                <circle cx="18" cy="18" r="13" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M18 9 V27 M9 18 H27" stroke="currentColor" stroke-width="0.9" opacity="0.65"/>
+                <circle cx="18" cy="18" r="3.2" stroke="currentColor" stroke-width="1.2"/>
+              </svg>
+            </span>
+            <h3 class="pillar-title">現代白話語彙</h3>
+            <p class="pillar-desc">
+              將傳統牌義中艱澀的隱喻與古語，轉譯成容易理解的關鍵字、心理線索與生活提醒，新手第一次閱讀也能輕鬆上手。
+            </p>
+          </article>
+
+          <article class="pillar-card reveal">
+            <span class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36" fill="none">
+                <path d="M22 8 A10 10 0 1 0 28 24 A8 8 0 1 1 22 8 Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+                <path d="M25 9 L26.2 12.2 L29.4 13.4 L26.2 14.6 L25 17.8 L23.8 14.6 L20.6 13.4 L23.8 12.2 Z" stroke="currentColor" stroke-width="0.9"/>
+              </svg>
+            </span>
+            <h3 class="pillar-title">貼近校園節奏</h3>
+            <p class="pillar-desc">
+              無論是期中壓力、分組合作、選課迷惘，還是想在宿舍安靜整理心情，每張牌卡都附上能立刻試試看的日常小建議。
+            </p>
+          </article>
+
+          <article class="pillar-card reveal">
+            <span class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36" fill="none">
+                <rect x="8" y="6" width="20" height="24" rx="2" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M13 13 H23 M13 18 H23 M13 23 H19" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <h3 class="pillar-title">溫柔的非宿命觀</h3>
+            <p class="pillar-desc">
+              牌卡不會替你決定未來，也不會宣判好壞。就算抽到令人在意的牌面，我們也只提供溫和的反思角度與調整方向。
+            </p>
+          </article>
+        </div>
+
+        <div class="ritual-strip reveal" aria-label="簡易三步驟使用方式">
+          <div class="ritual-step">
+            <span class="ritual-num">I</span>
+            <div>
+              <strong>靜心默念</strong>
+              <p>給自己一個開放的問題，例如「今天的我需要留意什麼？」</p>
+            </div>
+          </div>
+          <div class="ritual-divider" aria-hidden="true"></div>
+          <div class="ritual-step">
+            <span class="ritual-num">II</span>
+            <div>
+              <strong>直覺翻牌</strong>
+              <p>憑第一眼感覺點開覆蓋的牌卡，閱讀正位關鍵字與小建議。</p>
+            </div>
+          </div>
+          <div class="ritual-divider" aria-hidden="true"></div>
+          <div class="ritual-step">
+            <span class="ritual-num">III</span>
+            <div>
+              <strong>留下一行感受</strong>
+              <p>不用急著背牌義，試著把最有共鳴的那句話記在日記或備忘錄裡。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 今日運勢抽牌互動區 -->
+    <section class="section draw-section view-section" id="daily-draw" data-view="daily-draw" aria-labelledby="draw-title" hidden>
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-kicker">02 · Daily Guidance</p>
+          <h2 class="section-title" id="draw-title">今日運勢抽牌</h2>
+          <p class="section-desc">
+            深呼吸一次，在心裡想著今天的自己。下方備有三張隨機洗好的牌卡，點擊任意一張即可翻開今日的正位關鍵字與溫柔小建議。
+          </p>
+        </div>
+
+        <div class="draw-toolbar reveal">
+          <p class="draw-status" id="draw-status" aria-live="polite">已翻開 0 / 3 張牌卡 — 點擊牌背展開訊息</p>
+          <div class="draw-actions">
+            <button type="button" class="btn btn-outline-gold" id="reveal-all-btn">全部翻開</button>
+            <button type="button" class="btn btn-ghost-gold" id="redraw-btn">
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M16.2 10A6.2 6.2 0 1 1 14.3 5.5M16.2 3.8V6.8H13.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>重新抽牌</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="draw-grid" id="draw-grid" role="group" aria-label="三張今日覆蓋牌卡">
+          <!-- 由 app.js 動態生成 3 張可翻轉牌卡 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 塔羅牌義圖鑑區 -->
+    <section class="section archive-section view-section" id="archive" data-view="archive" aria-labelledby="archive-title" hidden>
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-kicker">03 · Tarot Index</p>
+          <h2 class="section-title" id="archive-title">塔羅牌義圖鑑</h2>
+          <p class="section-desc">
+            收錄完整 78 張經典塔羅牌組（大阿爾克那 22 張＋小阿爾克那 56 張）。可使用分類篩選、關鍵字搜尋或分頁瀏覽，點擊任一張牌卡即可開啟完整解讀燈箱。
+          </p>
+        </div>
+
+        <div class="archive-controls reveal">
+          <div class="filter-group" id="filter-group" role="tablist" aria-label="塔羅牌卡分類篩選">
+            <!-- 由 app.js 動態生成分類按鈕 -->
+          </div>
+
+          <div class="search-wrap">
+            <label class="sr-only" for="archive-search">搜尋牌名或關鍵字</label>
+            <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.3"/>
+              <path d="M13.2 13.2L17 17" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+            <input
+              type="search"
+              id="archive-search"
+              class="search-input"
+              placeholder="搜尋牌名、關鍵字或星座..."
+              autocomplete="off"
+            >
+          </div>
+        </div>
+
+        <p class="archive-count" id="archive-count" aria-live="polite">目前顯示第 1–12 張（共 78 張牌卡）</p>
+
+        <div class="archive-grid" id="archive-grid">
+          <!-- 由 app.js 動態生成當頁牌卡 -->
+        </div>
+
+        <nav class="pagination" id="archive-pagination" aria-label="塔羅牌義圖鑑分頁"></nav>
+
+        <div class="empty-state" id="archive-empty" hidden>
+          <p>找不到符合條件的牌卡，試著換個關鍵字或清除篩選看看。</p>
+          <button type="button" class="btn btn-outline-gold" id="reset-filter-btn">顯示全部牌卡</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 新手常見問答 FAQ -->
+    <section class="section faq-section view-section" id="faq" data-view="faq" aria-labelledby="faq-title" hidden>
+      <div class="container container-narrow">
+        <div class="section-header reveal">
+          <p class="section-kicker">04 · Beginners Guide</p>
+          <h2 class="section-title" id="faq-title">新手常見問答</h2>
+          <p class="section-desc">
+            第一次接觸塔羅與占星難免有很多疑問。我們整理了同學們最常問的幾個小問題，讓你能更放鬆地享受探索過程。
+          </p>
+        </div>
+
+        <div class="accordion" id="faq-accordion">
+          <div class="accordion-item reveal">
+            <h3 class="accordion-heading">
+              <button type="button" class="accordion-trigger" aria-expanded="true" aria-controls="faq-panel-1" id="faq-btn-1">
+                <span>完全沒接觸過占星或塔羅，也能直接查詢嗎？</span>
+                <span class="accordion-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="accordion-panel is-open" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
+              <div class="accordion-panel-inner">
+                <p>當然可以！這裡不需要先背誦星座守護星或 78 張牌的歷史典故。你可以從「今日抽牌」開始，把每張牌的關鍵字當作一份日常提醒；覺得哪張牌特別有感覺，再點進圖鑑慢慢讀完整的解說就好。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item reveal">
+            <h3 class="accordion-heading">
+              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="faq-panel-2" id="faq-btn-2">
+                <span>今日抽牌可以對同一個問題一直重抽嗎？</span>
+                <span class="accordion-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="accordion-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2">
+              <div class="accordion-panel-inner">
+                <p>我們會建議「同一個問題在今天先抽一次就好」。不斷重抽直到看到喜歡的答案，反而容易讓心情變得焦躁。如果第一張牌沒有立刻懂，不妨先放著，晚上睡前回頭看，有時會有全新的體會。當然，如果想單純認識更多牌卡，隨時都能點擊重新抽牌體驗。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item reveal">
+            <h3 class="accordion-heading">
+              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="faq-panel-3" id="faq-btn-3">
+                <span>遇到逆位或看起來比較「沉重」的牌怎麼辦？</span>
+                <span class="accordion-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="accordion-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3">
+              <div class="accordion-panel-inner">
+                <p>在星象圖書館的解讀裡，沒有一張牌是「倒楣」或「壞掉」的。逆位或比較安靜的牌，通常只是在提醒你某個被忽略的小地方——例如該休息了、該放慢步調，或是該重新檢視溝通方式。本網站的每日抽牌預設呈現溫和的正位指引，詳情燈箱中也附有建設性的逆位提醒。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item reveal">
+            <h3 class="accordion-heading">
+              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="faq-panel-4" id="faq-btn-4">
+                <span>網站的牌義和傳統紙本塔羅書不太一樣，是正常的嗎？</span>
+                <span class="accordion-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="accordion-panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4">
+              <div class="accordion-panel-inner">
+                <p>很正常喔！塔羅牌原本就是一套開放的圖像語言，不同派系與作者都會結合時代背景給予新的詮釋。我們保留了經典偉特體系（Rider-Waite-Smith）的核心精神與元素對應，並改以貼近現代大學生生活的角度書寫，方便你更快建立共鳴。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item reveal">
+            <h3 class="accordion-heading">
+              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="faq-panel-5" id="faq-btn-5">
+                <span>塔羅真的能預測考試成績或未來戀情嗎？</span>
+                <span class="accordion-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="accordion-panel" id="faq-panel-5" role="region" aria-labelledby="faq-btn-5">
+              <div class="accordion-panel-inner">
+                <p>塔羅並不是用來取代讀書、行動或真實溝通的魔法。它更像是幫你拍一張「此刻內在狀態的快照」，讓你能更清楚看見自己的盲點、期待與資源。成績與關係的走向，依然掌握在你每一次真誠的選擇與努力之中。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item reveal">
+            <h3 class="accordion-heading">
+              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="faq-panel-6" id="faq-btn-6">
+                <span>抽完牌之後，可以怎麼做簡單的自我紀錄？</span>
+                <span class="accordion-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="accordion-panel" id="faq-panel-6" role="region" aria-labelledby="faq-btn-6">
+              <div class="accordion-panel-inner">
+                <p>不需要寫長篇大論，只要在手機備忘錄或手帳記下「日期 + 牌名 + 一個最打動你的關鍵字 + 今天想嘗試的小動作」就足夠了。累積幾週後回頭翻閱，你會驚訝地發現自己其實正在慢慢變得更有覺察力。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 聯絡／回饋表單 -->
+    <section class="section contact-section view-section" id="contact" data-view="contact" aria-labelledby="contact-title" hidden>
+      <div class="container">
+        <div class="contact-layout">
+          <div class="contact-info reveal">
+            <p class="section-kicker">05 · Correspondence</p>
+            <h2 class="section-title" id="contact-title">聯絡與館藏回饋</h2>
+            <p class="section-desc">
+              想推薦下一張希望收錄的塔羅牌卡、分享你的讀牌心得，或是覺得某段操作可以更順手嗎？歡迎在閱覽室留下你的訊息。
+            </p>
+            <div class="contact-notes">
+              <div class="note-item">
+                <span class="note-dot" aria-hidden="true"></span>
+                <div>
+                  <strong>歡迎分享的想法</strong>
+                  <p>牌義白話建議、介面閱讀體驗、校園社團交流或新主題靈感。</p>
+                </div>
+              </div>
+              <div class="note-item">
+                <span class="note-dot" aria-hidden="true"></span>
+                <div>
+                  <strong>表單隱私說明</strong>
+                  <p>本網站為前端互動展示作品，送出表單僅於瀏覽器本機進行即時驗證與確認顯示，不會傳送或儲存至外部伺服器。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-card reveal">
+            <form id="contact-form" class="contact-form" novalidate>
+              <div class="form-field">
+                <label for="sender-name">暱稱或稱呼 <span class="required-mark" aria-hidden="true">*</span></label>
+                <input
+                  type="text"
+                  id="sender-name"
+                  name="name"
+                  placeholder="例如：阿晨 / 小星"
+                  autocomplete="name"
+                  required
+                  aria-describedby="name-error"
+                >
+                <p class="field-error" id="name-error" role="alert"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="sender-email">電子信箱 <span class="required-mark" aria-hidden="true">*</span></label>
+                <input
+                  type="email"
+                  id="sender-email"
+                  name="email"
+                  placeholder="name@university.edu.tw"
+                  autocomplete="email"
+                  required
+                  aria-describedby="email-error"
+                >
+                <p class="field-error" id="email-error" role="alert"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="feedback-topic">回饋類型 <span class="required-mark" aria-hidden="true">*</span></label>
+                <select id="feedback-topic" name="topic" required aria-describedby="topic-error">
+                  <option value="">請選擇一個主題</option>
+                  <option value="牌義補充建議">牌義補充與新牌卡許願</option>
+                  <option value="網站體驗回饋">網站操作與視覺體驗回饋</option>
+                  <option value="社團交流想法">占星／塔羅社團交流想法</option>
+                  <option value="其他問題">其他一般詢問</option>
+                </select>
+                <p class="field-error" id="topic-error" role="alert"></p>
+              </div>
+
+              <div class="form-field">
+                <div class="label-row">
+                  <label for="sender-message">訊息內容 <span class="required-mark" aria-hidden="true">*</span></label>
+                  <span class="char-counter" id="char-counter">0 / 400</span>
+                </div>
+                <textarea
+                  id="sender-message"
+                  name="message"
+                  rows="4"
+                  maxlength="400"
+                  placeholder="想和圖書館分享什麼呢？（至少 10 個字）"
+                  required
+                  aria-describedby="message-error"
+                ></textarea>
+                <p class="field-error" id="message-error" role="alert"></p>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full">送出回饋訊息</button>
+              <p class="form-hint" id="form-summary" aria-live="polite"></p>
+            </form>
+
+            <div class="form-success" id="form-success" hidden tabindex="-1">
+              <div class="success-emblem" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="1.2"/>
+                  <path d="M15.5 24.5 L21.2 30.2 L32.8 18.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h3>謝謝你的來信，訊息已確認接收</h3>
+              <p id="success-detail"></p>
+              <p class="success-note">提醒：本頁為純前端展示版本，你的內容僅於此次瀏覽中確認顯示，並未寫入任何外部資料庫。</p>
+              <button type="button" class="btn btn-outline-gold" id="send-another-btn">再寫一則回饋</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#home" data-view-link="home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 36 36" fill="none">
+                <circle cx="18" cy="18" r="15" stroke="currentColor" stroke-width="1"/>
+                <path d="M18 6 L20.4 15.6 L30 18 L20.4 20.4 L18 30 L15.6 20.4 L6 18 L15.6 15.6 Z" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-zh">星象圖書館</span>
+              <span class="brand-en">Astra Archive</span>
+            </span>
+          </a>
+          <p class="footer-desc">
+            一座安靜、溫柔的現代占星與塔羅查詢空間。陪你在課業、關係與成長的縫隙裡，找到屬於自己的星光步調。
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>館內導覽</h4>
+          <ul class="footer-links">
+            <li><a href="#home" data-view-link="home">首頁</a></li>
+            <li><a href="#concept" data-view-link="concept">館藏理念</a></li>
+            <li><a href="#daily-draw" data-view-link="daily-draw">今日運勢抽牌</a></li>
+            <li><a href="#archive" data-view-link="archive">塔羅牌義圖鑑</a></li>
+            <li><a href="#faq" data-view-link="faq">新手常見問答</a></li>
+            <li><a href="#contact" data-view-link="contact">聯絡與回饋</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>虛構品牌聲明與素材來源</h4>
+          <p class="footer-legal">
+            <strong>虛構品牌聲明：</strong>《星象圖書館 Astra Archive》為虛構之設計與學習示範品牌。站內所有牌義與占星內容僅供文化探索、自我覺察與休閒參考，不構成任何醫療、心理諮商、法律或財務建議。
+          </p>
+          <p class="footer-legal">
+            <strong>素材來源標示：</strong>站內所有星象圖形、幾何圖示與塔羅牌面線稿皆為本專案原創繪製之內嵌 SVG 向量圖形。字體透過 <a href="https://fonts.google.com/" target="_blank" rel="noopener noreferrer">Google Fonts</a> 載入（Cormorant Garamond、Noto Serif TC、Noto Sans TC、Inter）。
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 星象圖書館 Astra Archive. Fictional demo project for learning &amp; exploration.</p>
+        <button type="button" class="back-to-top" id="back-to-top">回到頂部 ↑</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 詳細牌義燈箱 Modal -->
+  <div class="lightbox" id="card-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" aria-hidden="true" hidden>
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <div class="lightbox-dialog" role="document">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="關閉牌義視窗">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <div class="lightbox-content" id="lightbox-content">
+        <!-- 由 app.js 動態填入 -->
+      </div>
+
+      <div class="lightbox-nav">
+        <button type="button" class="lightbox-nav-btn" id="lightbox-prev">
+          <span aria-hidden="true">←</span>
+          <span>上一張</span>
+        </button>
+        <span class="lightbox-position" id="lightbox-position">1 / 12</span>
+        <button type="button" class="lightbox-nav-btn" id="lightbox-next">
+          <span>下一張</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="cards-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
