@@ -508,13 +508,16 @@
     if (!drawGrid) return;
     drawnCards = shuffle(CARDS).slice(0, 3);
     flippedStates = [false, false, false];
-reversedStates = [0, 1, 2].map(() => Math.random() < 0.5);
-    drawGrid.innerHTML = drawnCards.map {(card, index) => `
+reversedStates = [0, 1, 2].map{() => Math.random() < 0.5);
+  drawGrid.innerHTML = drawnCards.map((card, index) => {
+  const isReversed = Boolean(reversedStates[index]);
+  const posLabel = isReversed ? '逆位' : '正位';
+  return `
       <div class="draw-slot">
         <span class="slot-label">${SLOT_LABELS[index]}</span>
         <button
           type="button"
-          class="flip-card"
+         class="flip-card${isReversed ? ' is-reversed' : ''}"
           data-slot-index="${index}"
           aria-pressed="false"
           aria-label="翻開第 ${index + 1} 張牌卡（${SLOT_LABELS[index]}）"
@@ -527,9 +530,9 @@ reversedStates = [0, 1, 2].map(() => Math.random() < 0.5);
             <span class="flip-face flip-front">
               <div class="draw-card-top">
                 <span class="draw-numeral">${escapeHTML(card.numeral)}</span>
-                <span class="badge-upright">正位・${escapeHTML(card.dailyTag)}</span>
+                <span class="badge-upright">${posLabel}・${escapeHTML(card.dailyTag)}</span>
               </div>
-              <div class="draw-emblem-wrap">
+             <div class="draw-emblem-wrap" style="${isReversed ? 'transform: rotate(180deg);' : ''}">
                 ${getEmblemSVG(card.emblem, 'tarot-emblem')}
               </div>
               <h3 class="draw-card-title">${escapeHTML(card.nameZh)}</h3>
@@ -553,7 +556,8 @@ reversedStates = [0, 1, 2].map(() => Math.random() < 0.5);
           查看完整牌義 →
         </button>
       </div>
-    `).join('');
+    `;
+}).join('');
 
     drawGrid.querySelectorAll('.flip-card').forEach((cardBtn) => {
       cardBtn.addEventListener('click', () => {
