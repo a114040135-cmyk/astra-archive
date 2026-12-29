@@ -508,7 +508,7 @@
     if (!drawGrid) return;
     drawnCards = shuffle(CARDS).slice(0, 3);
     flippedStates = [false, false, false];
-reversedStates = [0, 1, 2].map{() => Math.random() < 0.5);
+reversedStates = [0, 1, 2].map(() => Math.random() < 0.5);
   drawGrid.innerHTML = drawnCards.map((card, index) => {
   const isReversed = Boolean(reversedStates[index]);
   const posLabel = isReversed ? '逆位' : '正位';
